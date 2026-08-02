@@ -1,11 +1,12 @@
+from __future__ import annotations
+
+import argparse
 import os
 import tempfile
-import argparse
-from typing import Optional
 
-from fastapi import FastAPI, UploadFile, File, Form, HTTPException
-from fastapi.responses import JSONResponse
 import uvicorn
+from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi.responses import JSONResponse
 from faster_whisper import WhisperModel
 
 app = FastAPI(title="Whisper Drop-in API", version="1.0.0")
@@ -22,17 +23,17 @@ async def load_model():
     try:
         model = WhisperModel(model_size, device="cpu", compute_type="int8")
         print("Model loaded successfully.")
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001
         print(f"Failed to load model: {e}")
 
 @app.post("/v1/audio/transcriptions")
 async def create_transcription(
-    file: UploadFile = File(...),
+    file: UploadFile = File(...),  # noqa: B008
     model_name: str = Form(default="whisper-1", alias="model"),
-    language: Optional[str] = Form(None),
-    prompt: Optional[str] = Form(None),
-    response_format: Optional[str] = Form("json"),
-    temperature: Optional[float] = Form(0.0)
+    language: str | None = Form(None),
+    prompt: str | None = Form(None),
+    response_format: str | None = Form("json"),
+    temperature: float | None = Form(0.0)
 ):
     """
     OpenAI compatible endpoint for audio transcriptions.
@@ -48,11 +49,11 @@ async def create_transcription(
     temp_path = os.path.join(temp_dir, f"whisper_drop_in_{file.filename}")
     
     try:
-        with open(temp_path, "wb") as buffer:
+        with open(temp_path, "wb") as buffer:  # noqa: ASYNC230
             buffer.write(await file.read())
             
         # Transcribe
-        segments, info = model.transcribe(
+        segments, _info = model.transcribe(
             temp_path,
             language=language,
             initial_prompt=prompt,
@@ -66,7 +67,7 @@ async def create_transcription(
             
         return JSONResponse(content={"text": text.strip()})
         
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001
         raise HTTPException(status_code=500, detail=str(e))
     finally:
         if os.path.exists(temp_path):

@@ -1,0 +1,2 @@
+[console_scripts]
+whisper-server = whisper_drop_in.main:start

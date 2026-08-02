@@ -1,0 +1,12 @@
+LICENSE
+README.md
+pyproject.toml
+tests/test_main.py
+whisper_drop_in/__init__.py
+whisper_drop_in/main.py
+whisper_drop_in.egg-info/PKG-INFO
+whisper_drop_in.egg-info/SOURCES.txt
+whisper_drop_in.egg-info/dependency_links.txt
+whisper_drop_in.egg-info/entry_points.txt
+whisper_drop_in.egg-info/requires.txt
+whisper_drop_in.egg-info/top_level.txt

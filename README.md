@@ -70,3 +70,11 @@ See [CLAUDE.md](CLAUDE.md) for how AI coding agents should use this repository.
 ## 📄 License
 
 MIT © Varun Ruhella. See [LICENSE](LICENSE) for details.
+
+## Who this is for
+
+Whisper Drop-In is for developers who want a local speech-to-text service with an OpenAI Audio API-compatible interface. It is useful for privacy-sensitive prototypes, offline transcription, local agents, and applications that should avoid sending audio to a hosted provider.
+
+## Why star this repository
+
+Star this project if local transcription, Faster-Whisper, FastAPI integration, or an OpenAI-compatible audio endpoint is useful in your stack.
